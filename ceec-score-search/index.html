@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-tw">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>成績查詢 - 考生試務系統</title>
+    <meta content="" name="descriptison">
+    <meta content="" name="keywords">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- 導覽列和頁頭 -->
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <a class="navbar-brand" href="https://ap.ceec.edu.tw/RegExam/PInfo/Info">
+                <img src="https://ap.ceec.edu.tw/RegExam/Content/Images/logo.png" style="width:300px" alt="大考中心Logo" />
+            </a>
+        </nav>
+
+        <!-- 麵包屑導航 -->
+        <nav class="breadcrumbTitle">
+            <ol>
+                <li><strong><a href="#">115學年度學科能力測驗</a></strong></li>
+                <li>成績查詢</li>
+            </ol>
+            <div class="mb-4">開放時間：115年2月25日上午9時~115年8月31日下午5時</div>
+        </nav>
+    </div>
+
+    <!-- 主要內容區域 -->
+    <div class="container mb-2" style="min-height: 550px;">
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6 contentPage">
+                    <p class="h5 pt-3 font-weight-bolder text-center"><strong>請輸入下列資料查詢成績</strong></p>
+                    <hr />
+
+                    <!-- 表單 -->
+                    <form id="scoreSearchForm" action="#" method="post">
+                        <!-- 應試號碼 -->
+                        <div class="form-group">
+                            <label class="col-md-12 control-label" for="TestID">應試號碼</label>
+                            <div class="col-md-12">
+                                <input autocomplete="off" class="form-control" id="TestID" maxlength="10" name="TestID" required="required" title="不可空白" type="text" value="" />
+                            </div>
+                            <span class="field-validation-valid text-danger d-block" data-valmsg-for="TestID" data-valmsg-replace="true" id="TestIDError"></span>
+                        </div>
+
+                        <!-- 身分證號/居留證號 -->
+                        <div class="form-group">
+                            <label class="col-md-12 control-label" for="PID">身分證號(或居留證號)</label>
+                            <div class="col-md-12">
+                                <input autocomplete="off" class="form-control" id="PID" maxlength="10" name="PID" required="required" title="不可空白" type="password" />
+                            </div>
+                            <span class="field-validation-valid text-danger d-block" data-valmsg-for="PID" data-valmsg-replace="true" id="PIDError"></span>
+                        </div>
+
+                        <!-- 驗證碼 -->
+                        <div class="form-group">
+                            <label class="col-md-12 control-label" for="Captcha">驗證碼</label>
+                            <div class="col-md-12">
+                                <input autocomplete="off" class="form-control text-box single-line" data-val="true" data-val-required="驗證碼不可空白" id="Captcha" name="Captcha" placeholder="輸入下方計算結果" required="required" type="text" value="" />
+                            </div>
+                            <!-- 驗證碼圖片和按鈕 -->
+                            <div class="captcha-buttons-group">
+                                <button type="button" class="btn btn-default" onclick="refreshCaptcha();">
+                                    <img id="valiCode" alt="Captcha" src="https://ap.ceec.edu.tw/RegExam/User/CaptchaImage" style="height:35px;border-radius:10px;" />
+                                </button>
+                                <button type="button" class="btn btn-default" onclick="refreshCaptcha();">
+                                    <i class="fas fa-sync-alt" style="color:#808080"></i>
+                                </button>
+                            </div>
+                            <span class="field-validation-valid text-danger d-block" data-valmsg-for="Captcha" data-valmsg-replace="true" id="CaptchaError"></span>
+                        </div>
+
+                        <!-- 查詢按鈕 -->
+                        <div class="form-group text-center" style="text-align:center">
+                            <button type="submit" class="btn btn-primary btn-block" id="login">查詢成績</button>
+                        </div>
+
+                        <!-- 返回連結 -->
+                        <div class="form-group text-center" style="text-align:center">
+                            <a style="font-size:1rem;" href="https://ap.ceec.edu.tw/RegExam/ExamInfo/A"><i class="fa fa-angle-left"></i> 返回試務專區</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="no-print mt-5">
+        <footer class="footer">
+            <section id="footer" style="margin-bottom:0px;background-color:#F8F8F8">
+                <div class="container">
+                    <div class="row justify-content-between pt-4 text-center">
+                        <!-- LINE 連結 -->
+                        <div class="col-md-2">
+                            <a target="_blank" rel="noopener noreferrer" href="https://line.me/R/ti/p/%40415tatkb">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" style="width:200px;height:auto;">
+                                    <rect fill="#00B900" width="200" height="200" rx="20"/>
+                                    <text x="100" y="110" font-size="40" font-weight="bold" fill="white" text-anchor="middle">LINE</text>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <!-- 聯絡資訊 -->
+                        <div class="col-md-8 text-left text-lg-center mt-3 mt-md-0">
+                            <p>總機：(02)2366-1416&nbsp;&nbsp;|&nbsp;&nbsp;傳真：(02)2362-0755</p>
+                            <p>地址：106032 臺北市大安區舟山路237號</p>
+                            <p>信箱：100971 臺北汀州郵局第64號信箱<span style="color:red">(115.01.01起停用)</span></p>
+                        </div>
+
+                        <!-- SSL 標章 -->
+                        <div class="col-md-2">
+                            <div id="twcaseal" class="SMALL">
+                                <img src='https://ap.ceec.edu.tw/RegExam/Content/images/SMALL.gif' alt="SSL安全認證" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
